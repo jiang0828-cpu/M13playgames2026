@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>游戏人间 · 120 项升级界面示意</title>
+<style>
+:root{--ink:#20302a;--muted:#4b6055;--paper:#f6f3ea;--white:#fffef9;--rule:#d6dbcf;--green:#235743;--soft:#e6efe4;--amber:#fff1d4}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 'Microsoft YaHei',system-ui,sans-serif;color:var(--ink);background:var(--paper)}button,a{font:inherit}button{min-height:44px;cursor:pointer}a{color:var(--green)}button:focus-visible,a:focus-visible{outline:3px solid #845307;outline-offset:2px}[hidden]{display:none!important}
+main{max-width:1640px;margin:auto;padding:20px clamp(14px,3vw,48px) 34px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}header strong{font-size:24px}header a{font-size:14px}.intro{border-radius:22px;background:var(--green);color:#fff;padding:clamp(17px,3vw,34px);display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:14px}.intro h1{font-size:clamp(24px,3.3vw,42px);margin:0;line-height:1.23}.intro p{margin:7px 0 0;color:#e8f1e7}.stats{display:flex;justify-content:flex-end;gap:14px}.stats span{border-left:1px solid #9cbbaa;padding:0 0 0 13px;font-size:14px}.stats b{font-variant-numeric:tabular-nums;display:block;font-size:34px;line-height:1.15}
+.nav{display:flex;gap:8px;padding:14px 0;flex-wrap:wrap}.btn{border:1px solid var(--rule);background:var(--white);padding:8px 13px;color:var(--ink);border-radius:10px;font-weight:650}.btn.hot,.btn[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}button:disabled{opacity:.55;cursor:default}
+.layout{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.5fr);gap:15px;align-items:start}.panel{min-width:0;background:var(--white);border:1px solid var(--rule);border-radius:17px;padding:clamp(12px,2.1vw,24px)}h2,h3{margin:0;line-height:1.35}.label{font-size:14px;color:var(--muted);font-weight:750}.row{width:100%;text-align:left;background:#f4f5ee;border:1px solid #f4f5ee;border-radius:12px;color:var(--ink);padding:11px 13px;margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}.row[aria-pressed=true]{background:var(--soft);border-color:var(--green);border-left-width:4px}.row strong,.row span{display:block}.row span,.row small,.sub{color:var(--muted);font-size:14px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chips{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}.chips span{font-size:14px;padding:3px 9px;border-radius:8px;background:var(--soft);color:var(--ink);font-weight:670}.lead{max-width:38em}.guide{background:#f1f5ee;padding:13px 18px;border-radius:10px}.guide li{padding:3px 0}.note{background:var(--amber);border-radius:10px;padding:9px 13px;margin:10px 0}.note p{margin:0}.lead p,.sub{margin:4px 0 10px}.details-title{font-size:clamp(26px,3.2vw,40px)}.section-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin-top:14px}.cmp{padding:15px;border-radius:12px;background:var(--soft);overflow-wrap:anywhere}.cmp dl{margin:10px 0}.cmp dt{font-weight:650}.cmp dd{margin:0 0 8px;color:var(--muted)}.stage{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:6px}.stage li{padding:5px 8px;background:var(--soft);border-radius:7px}.stage [aria-current=step]{background:var(--green);color:white}.screen-text{font-size:clamp(26px,4vw,52px);line-height:1.35;max-width:26em;margin:14px 0}.present{min-height:260px}.score{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.score span{padding:7px 11px;background:var(--soft);border-radius:9px}.score output{font-size:28px;font-weight:750;margin:0 7px}footer{max-width:1544px;margin:4px auto;font-size:14px;color:var(--muted)}#mini-status{min-height:1.55em;color:var(--muted);font-size:14px;margin:8px 0 0}
+@media(max-width:720px){.intro,.layout{grid-template-columns:1fr}.stats{justify-content:flex-start}.stats b{font-size:26px}.row{padding:9px}.layout{gap:10px}.panel{border-radius:12px}.intro{border-radius:15px}header strong{font-size:20px}.nav{padding:10px 0}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>游戏人间</strong><a href="120项升级整包方案_v0.10.html">回到整包方案</a></header>
+<div class="intro"><div><h1>今天一起玩什么</h1><p>界面示意 · 用下方按钮试选玩法、对比和主持</p></div><div class="stats" aria-label="规划目标"><span><b>120</b>规划总项数</span><span><b>80</b>日常</span><span><b>40</b>长局</span></div></div>
+<nav class="nav" aria-label="示意页面"><button class="btn" id="tab-find" aria-pressed="true">找玩法</button><button class="btn" id="tab-compare" aria-pressed="false">对比 <span id="compare-count">0</span></button><button class="btn" id="tab-host" aria-pressed="false">主持</button></nav>
+<div class="layout" id="find">
+  <aside class="panel" aria-label="玩法列表">
+    <h2>选一个玩法</h2><div class="toolbar" aria-label="场景"></div>
+    <div id="list"></div>
+  </aside>
+  <section class="panel" id="info" aria-label="玩法详情"></section>
+</div>
+<section class="panel" id="comparison" hidden aria-labelledby="comparison-title"><h2 id="comparison-title">对比已选玩法</h2><div class="compare" id="compare-cards"></div></section>
+<section class="panel present" id="hosting" hidden aria-labelledby="host-title"><div class="label">大字主持示意</div><h2 id="host-title"></h2><ol class="stage" id="host-stages"></ol><div class="screen-text" id="stage-text" aria-live="polite"></div><div class="score"><span>A 队 <output id="a-score">0</output><button type="button" id="point-a" class="btn" aria-label="A 队加一分">+1</button></span><span>B 队 <output id="b-score">0</output><button type="button" id="point-b" class="btn" aria-label="B 队加一分">+1</button></span></div><div class="section-actions"><button class="btn" id="prev-step">上一步</button><button class="btn hot" id="next-step">下一步</button><button class="btn" id="undo">撤销上次记分</button></div></section>
+<p id="mini-status" role="status"></p>
+<footer>界面示意载入四张样卡。反重力应在正式程序实现并验证 <a href="120项升级整包方案_v0.10.html#computer-to-phone">电脑选卡、开始主持、复制链接和手机接看</a>。</footer>
+</main>
+<script>
+"use strict";
+const cards = [
+  {name:"纸船装积木", scene:"亲子", people:"2–6 人", time:"准备 4 分钟 · 游戏 15 分钟", cost:"0–15 元", tools:"浅盘、纸、轻积木", intro:"同样大的两张纸，哪个船底更能托住积木？", rules:["折出一宽一窄两艘纸船，放进浅水盘。","轮流往两艘船里放同款轻积木，每次放一块。","看哪艘船先进水，各改一道折痕，再试一轮。"], safe:"由成人布置浅水盘。可改用无水纸盒做承重小挑战。", finish:"说出最有用的一道折痕，收拢纸船和积木。"},
+  {name:"桌边默契密码", scene:"朋友", people:"4–10 人", time:"准备 2 分钟 · 游戏 15 分钟", cost:"0–8 元", tools:"纸笔", intro:"同一张题面，你和搭档会想到同一个词吗？", rules:["两人一组，各写一个和题目有关的关键词。","同时亮牌，相同就得一分。","如果不同，把两个词连接成下一轮的题目。"], safe:"题目限日常物件或体验，随时可以跳过。", finish:"数三轮总分，请搭档念出最意外的一对词。"},
+  {name:"灯塔记忆挑战", scene:"朋友", people:"4–12 人", time:"精简 60 分钟 · 完整 90 分钟", cost:"5–20 元", tools:"纸网格、图形卡、笔", intro:"每组只能看灯塔地图的一角。你们能拼回完整的地图吗？", rules:["各人观察一角，回桌只用约定词复原网格。","再来一轮，禁止第一轮最常用的一种描述方式。","做出自己的代码表，交换后看哪张地图最接近。"], safe:"可使用编号和图形，提供并排对照与休息机会。", finish:"交换试题和答案，记录最管用的一条描述规则。"},
+  {name:"三点投票板", scene:"商务", people:"4–16 人", time:"准备 2 分钟 · 游戏 15 分钟", cost:"0–10 元", tools:"纸笔、贴纸可选", intro:"每人三点，看看哪两个活动今天最值得做。", rules:["把四个轻松选项写在纸上。","每个人用三点投票，可以集中或分开。","邀请自愿的人讲一个理由，选最多的一项做下一步。"], safe:"使用中性题目。允许旁听和弃权。", finish:"记录入选活动和一个备选，擦掉临时记票。"}
+];
+const byId = id => document.getElementById(id);
+let selected = 0;
+let page = "find";
+let scene = "所有";
+let step = 0;
+let count = [0,0];
+let lastAdds = [];
+const compared = new Set();
+const stages = ["准备", "试玩", "第一步", "第二步", "第三步", "收尾"];
+const element = (tag, text, className) => {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+};
+function button(label, listener, hot) {
+  const b = element("button", label, hot ? "btn hot" : "btn");
+  b.type = "button";
+  b.addEventListener("click",listener);
+  return b;
+}
+function switchPage(next){
+  page = next;
+  byId("find").hidden = next !== "find";
+  byId("comparison").hidden = next !== "compare";
+  byId("hosting").hidden = next !== "host";
+  for (const name of ["find","compare","host"]) byId("tab-"+name).setAttribute("aria-pressed", String(name === next));
+  if(next === "host"){drawHost();byId("host-title").setAttribute("tabindex","-1");byId("host-title").focus()}
+  if(next === "compare"){drawCompare();byId("comparison-title").setAttribute("tabindex","-1");byId("comparison-title").focus()}
+  if(next === "find"){drawList();drawDetail()}
+}
+function drawList(){
+  const list = byId("list");
+  list.replaceChildren();
+  document.querySelectorAll(".toolbar button").forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===scene)));
+  cards.forEach((card,index)=>{
+    if(scene !== "所有" && card.scene !== scene) return;
+    const row=element("button",null,"row");
+    row.type="button";
+    row.setAttribute("aria-pressed", String(index===selected));
+    const copy=element("div");
+    copy.append(element("strong",card.name),element("span",card.people+" · "+card.scene));
+    row.append(copy,element("small","查看"));
+    row.addEventListener("click",()=>{
+      const changed = selected !== index;
+      selected=index;
+      if(changed){step=0;count=[0,0];lastAdds=[]}
+      byId("list").querySelectorAll(".row").forEach(other=>other.setAttribute("aria-pressed",String(other===row)));
+      drawDetail();
+      if(matchMedia("(max-width:720px)").matches) byId("detail-heading").focus();
+    });
+    list.append(row);
+  });
+}
+function drawDetail(){
+  const card=cards[selected], panel=byId("info");
+  const heading=element("h2", card.name, "details-title");
+  heading.id="detail-heading";
+  heading.tabIndex=-1;
+  const chips=element("div",null,"chips");
+  [card.people,card.time,card.cost].forEach(x=>chips.append(element("span",x)));
+  const guide=element("ol",null,"guide");
+  card.rules.forEach(x=>guide.append(element("li",x)));
+  const alert=element("div",null,"note");
+  alert.append(element("strong","准备与安全"),element("p",card.safe));
+  const actions=element("div",null,"section-actions");
+  actions.append(button("开始主持",()=>switchPage("host"),true),button(compared.has(selected)?"已加入对比":"加入对比",()=>{
+    if(compared.has(selected)){switchPage("compare");return}
+    if(compared.size>=3){byId("mini-status").textContent="最多比较三项。移除一项后再加。";return}
+    compared.add(selected);
+    byId("compare-count").textContent=compared.size;
+    byId("mini-status").textContent="已加入对比。";
+    drawDetail();
+    panel.querySelector(".section-actions button:last-child").focus();
+  }));
+  panel.replaceChildren(element("div",card.scene+" · 玩法详情","label"),heading,chips,element("p",card.intro),element("p","器材　"+card.tools,"sub"),element("h3","怎么开始"),guide,alert,actions);
+}
+function drawCompare(){
+  const container=byId("compare-cards");
+  container.replaceChildren();
+  if(!compared.size){container.append(element("p","从玩法详情加入两项即可并排看。"));return}
+  for(const index of compared){
+    const card=cards[index], cell=element("article",null,"cmp"), details=element("dl");
+    [["人数",card.people],["时间",card.time],["预算",card.cost],["器材",card.tools]].forEach(([key,value])=>details.append(element("dt",key),element("dd",value)));
+    cell.append(element("h3",card.name),details,button("移除",()=>{compared.delete(index);byId("compare-count").textContent=compared.size;drawCompare();byId("comparison-title").focus()}));
+    container.append(cell);
+  }
+}
+function drawHost(){
+  const card=cards[selected], list=byId("host-stages");
+  byId("host-title").textContent=card.name;
+  list.replaceChildren();
+  stages.forEach((s,i)=>{const row=element("li",s);if(i===step)row.setAttribute("aria-current","step");list.append(row)});
+  byId("stage-text").textContent=[card.safe,card.intro,...card.rules,card.finish][step];
+  byId("a-score").textContent=count[0];
+  byId("b-score").textContent=count[1];
+  byId("prev-step").disabled=step===0;
+  byId("next-step").disabled=step===stages.length-1;
+  byId("undo").disabled=!lastAdds.length;
+}
+["找玩法","对比","主持"].forEach((_,i)=>{const name=["find","compare","host"][i];byId("tab-"+name).addEventListener("click",()=>switchPage(name))});
+["所有","亲子","朋友","商务"].forEach(name=>document.querySelector(".toolbar").append(button(name,()=>{
+  scene=name;
+  if(name!=="所有" && cards[selected].scene!==name){selected=cards.findIndex(c=>c.scene===name);step=0;count=[0,0];lastAdds=[]}
+  drawList();drawDetail();
+})));
+byId("prev-step").addEventListener("click",()=>{if(step){step--;drawHost()}});
+byId("next-step").addEventListener("click",()=>{if(step<stages.length-1){step++;drawHost()}});
+["point-a","point-b"].forEach((id,i)=>byId(id).addEventListener("click",()=>{count[i]++;lastAdds.push(i);drawHost()}));
+byId("undo").addEventListener("click",()=>{if(lastAdds.length){count[lastAdds.pop()]--;drawHost()}});
+drawList();
+drawDetail();
+</script>
+</body>
+</html>

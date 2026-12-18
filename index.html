@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>游戏人间 · 半分钟开口即玩，周末也能玩一下午</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23bf432a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3E%E6%B8%B8%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-stamp" aria-hidden="true">游</div>
+        <div>
+          <h1 class="site-title">游戏人间</h1>
+          <p class="site-tagline">半分钟说出第一句话，放下手机也能玩；周末有空，还能接着玩一下午。</p>
+        </div>
+      </div>
+
+      <div class="quick-anchors" aria-label="四张周末主打卡直达">
+        <span class="quick-anchors-label">周末先玩一场：</span>
+        <button type="button" class="link-chip" data-quick-card="long-lawn-bowls-league">草地滚球联赛</button>
+        <button type="button" class="link-chip" data-quick-card="long-missing-postcard">失踪的明信片</button>
+        <button type="button" class="link-chip" data-quick-card="long-tidal-harbour">潮汐码头</button>
+        <button type="button" class="link-chip" data-quick-card="long-weekend-post-office">周末邮局</button>
+      </div>
+    </div>
+
+    <div id="storage-warning" class="storage-banner" role="alert" hidden></div>
+
+    <nav class="main-nav" aria-label="主功能分区">
+      <div class="container nav-tabs" role="tablist">
+        <button type="button" role="tab" id="tab-btn-now" aria-controls="panel-now" aria-selected="true" class="nav-tab is-active" data-tab="now">
+          现在玩
+        </button>
+        <button type="button" role="tab" id="tab-btn-afternoon" aria-controls="panel-afternoon" aria-selected="false" class="nav-tab" data-tab="afternoon">
+          玩一下午
+        </button>
+        <button type="button" role="tab" id="tab-btn-continue" aria-controls="panel-continue" aria-selected="false" class="nav-tab" data-tab="continue">
+          接着玩 <span id="badge-active-sessions" class="tab-badge" hidden>0</span>
+        </button>
+        <button type="button" role="tab" id="tab-btn-mine" aria-controls="panel-mine" aria-selected="false" class="nav-tab" data-tab="mine">
+          我的玩法 <span id="badge-mine-count" class="tab-badge" hidden>0</span>
+        </button>
+        <button type="button" role="tab" id="tab-btn-all" aria-controls="panel-all" aria-selected="false" class="nav-tab" data-tab="all">
+          全部 48 项
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <main id="main-content" class="container main-container" tabindex="-1">
+    <!-- ==================== 分区 1：现在玩（推荐与筛选） ==================== -->
+    <section id="panel-now" role="tabpanel" aria-labelledby="tab-btn-now" class="tab-panel">
+      <div class="panel-card filter-card">
+        <div class="section-head">
+          <h2>一、今天和谁一起玩？</h2>
+          <button type="button" id="btn-reset-filters" class="btn btn-ghost btn-sm">清空条件</button>
+        </div>
+
+        <div id="scene-selector" class="scene-grid" role="radiogroup" aria-label="选择社交场景"></div>
+
+        <form id="filter-form" class="filter-form" novalidate>
+          <div class="core-inputs-grid">
+            <div class="field-group">
+              <label for="input-people">总人数（含自己）</label>
+              <input type="number" id="input-people" min="1" max="16" step="1" value="4" inputmode="numeric">
+            </div>
+
+            <div class="field-group">
+              <label for="input-minutes">可用时间（分钟）</label>
+              <input type="number" id="input-minutes" min="5" max="300" step="5" value="15" inputmode="numeric">
+              <div class="quick-presets" aria-label="常用时长快捷选择">
+                <button type="button" class="preset-pill" data-set-minutes="5">5分</button>
+                <button type="button" class="preset-pill" data-set-minutes="15">15分</button>
+                <button type="button" class="preset-pill" data-set-minutes="30">30分</button>
+                <button type="button" class="preset-pill" data-set-minutes="60">60分</button>
+                <button type="button" class="preset-pill" data-set-minutes="90">90分</button>
+                <button type="button" class="preset-pill" data-set-minutes="120">120分</button>
+              </div>
+            </div>
+
+            <div class="field-group" id="field-child-age-wrap" hidden>
+              <label for="input-child-age">最小孩子年龄（岁）</label>
+              <input type="number" id="input-child-age" min="1" max="17" step="1" placeholder="如：4" inputmode="numeric">
+              <span class="field-hint">低于建议年龄的玩法将严格排除，不自动放宽</span>
+            </div>
+          </div>
+
+          <div class="playstyle-filter-row">
+            <div class="playstyle-header">
+              <span class="field-label">多玩一会儿 · 今天想怎么玩（可选，支持多选）：</span>
+              <span class="field-hint">勾选后按偏好交叉筛选 60 分钟以上长局</span>
+            </div>
+            <div id="home-playstyle-pills" class="pill-group" role="group" aria-label="长局玩法偏好"></div>
+          </div>
+
+          <details id="more-filters-details" class="more-filters">
+            <summary class="more-filters-summary">更多条件（场地、硬预算、手边物品、音量、准备与场馆核实）</summary>
+            <div class="more-filters-body">
+              <div class="more-grid">
+                <div class="field-group">
+                  <label for="select-venue">当前场地</label>
+                  <select id="select-venue">
+                    <option value="any">不限场地</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-budget">整组硬预算上限（元）</label>
+                  <input type="number" id="input-budget" min="0" max="5000" step="5" placeholder="不填为不限；填 0 仅看免费" inputmode="numeric">
+                  <span class="field-hint">按整组费用上界核定，跨预算与未知费用单列待核</span>
+                </div>
+
+                <div class="field-group">
+                  <label for="select-noise">允许最大音量</label>
+                  <select id="select-noise">
+                    <option value="">不限音量</option>
+                    <option value="silent">静音（不说话可玩）</option>
+                    <option value="quiet">轻声（不影响邻桌）</option>
+                    <option value="normal">常规交谈</option>
+                    <option value="lively">热闹欢呼</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="select-prep">能否提前几分钟准备</label>
+                  <select id="select-prep">
+                    <option value="any">可以简单准备</option>
+                    <option value="zero">不能准备（只看零准备）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group items-filter-block">
+                <label for="select-item-mode">手边物品情况</label>
+                <select id="select-item-mode">
+                  <option value="any">不限（展示所需器材与添置估算）</option>
+                  <option value="none">无道具（空手坐下就玩）</option>
+                  <option value="custom">只用手边已有的物品（下方勾选）</option>
+                  <option value="all">道具齐备（已备齐所需器材，购置费计 0 元）</option>
+                </select>
+                <div id="custom-items-checkboxes" class="checkbox-pills" hidden></div>
+              </div>
+
+              <div class="safety-confirm-row">
+                <label class="check-inline">
+                  <input type="checkbox" id="check-venue-confirmed">
+                  <span>我已提前核实场馆开放、天气、限龄核载与救生/防护装备</span>
+                </label>
+                <label class="check-inline">
+                  <input type="checkbox" id="check-booking-confirmed">
+                  <span>我已落实球馆/场地预约</span>
+                </label>
+              </div>
+            </div>
+          </details>
+        </form>
+      </div>
+
+      <!-- 上回玩到这里（进行中场次单列，恢复前复核当前硬条件） -->
+      <div id="resumable-banner-section" class="panel-card resumable-section" hidden>
+        <div class="section-head">
+          <h2>上回玩到这里</h2>
+          <span class="section-sub">恢复前已按上方人数、年龄、场地、时长与预算自动复核硬限制</span>
+        </div>
+        <div id="resumable-list" class="resumable-grid"></div>
+      </div>
+
+      <!-- 三选一推荐结果区 -->
+      <div class="results-header">
+        <div>
+          <h2 id="results-heading">二、为你挑好的三选一</h2>
+          <p id="results-meta" class="section-sub"></p>
+        </div>
+        <div class="results-actions">
+          <button type="button" id="btn-next-batch" class="btn btn-secondary">换一批</button>
+          <button type="button" id="btn-toggle-all-matches" class="btn btn-ghost">查看全部匹配</button>
+        </div>
+      </div>
+
+      <div id="query-error-box" class="alert-box alert-error" role="alert" hidden></div>
+
+      <div id="three-picks-grid" class="cards-grid three-grid"></div>
+
+      <div id="conflict-box" class="panel-card conflict-box" hidden></div>
+
+      <div id="all-matches-section" class="all-matches-wrap" hidden>
+        <h3 id="all-matches-title" class="subsection-title">当前条件全部可行候选</h3>
+        <div id="all-matches-grid" class="cards-grid"></div>
+      </div>
+
+      <div id="pending-section" class="pending-wrap" hidden>
+        <div class="section-head">
+          <h3>单列待核与提前计划</h3>
+          <span class="section-sub">以下项目因场馆安全未核、需提前预约、费用未知或上界跨预算，不进即时推荐</span>
+        </div>
+        <div id="pending-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分区 2：玩一下午（16 项长局 & 3 个现成安排） ==================== -->
+    <section id="panel-afternoon" role="tabpanel" aria-labelledby="tab-btn-afternoon" class="tab-panel" hidden>
+      <div class="panel-card">
+        <div class="section-head">
+          <h2>玩一下午 · 16 项长局方案</h2>
+          <span class="section-sub">支持按“和谁玩”与“今天想怎么玩”交叉筛选，两档时长分段严谨核算</span>
+        </div>
+
+        <div class="cross-filter-bar">
+          <div class="filter-inline-group">
+            <span class="inline-label">想怎么玩：</span>
+            <div id="afternoon-style-pills" class="pill-group" role="group" aria-label="长局类型筛选"></div>
+          </div>
+          <div class="filter-inline-group">
+            <label for="afternoon-scene-select" class="inline-label">适用场景：</label>
+            <select id="afternoon-scene-select" class="select-compact">
+              <option value="all">全部场景</option>
+              <option value="family">亲子同行</option>
+              <option value="friends">朋友约玩</option>
+              <option value="business">商务团建</option>
+              <option value="solo">独处连载</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="afternoon-cards-grid" class="cards-grid"></div>
+      </div>
+
+      <div class="panel-card schedules-section">
+        <div class="section-head">
+          <h2>给带玩者的三个现成安排</h2>
+          <span class="section-sub">写好的完整时间表，明确转场休息、每人参与分工、整组费用与雨天改计划方案</span>
+        </div>
+        <div id="schedules-grid" class="schedules-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分区 3：接着玩（四张主打卡记分与续玩） ==================== -->
+    <section id="panel-continue" role="tabpanel" aria-labelledby="tab-btn-continue" class="tab-panel" hidden>
+      <div class="panel-card">
+        <div class="section-head">
+          <h2>四张主打卡 · 手工记分与接着玩</h2>
+          <span class="section-sub">每局独立建档不覆盖旧局；旧规则改版后仍保留当时规则快照；可随备份迁移</span>
+        </div>
+
+        <div id="featured-launcher-grid" class="featured-launcher-grid"></div>
+      </div>
+
+      <div id="active-session-editor-wrap" class="panel-card session-editor-card" hidden>
+        <div class="section-head">
+          <h3 id="session-editor-title">场次进度记录</h3>
+          <button type="button" id="btn-close-session-editor" class="btn btn-ghost btn-sm">收起编辑面板</button>
+        </div>
+        <div id="session-rule-version-banner" class="alert-box alert-info" hidden></div>
+        <div id="session-editor-error" class="alert-box alert-error" role="alert" hidden></div>
+
+        <form id="session-editor-form" class="session-form" novalidate>
+          <input type="hidden" id="session-id-field">
+          <div class="core-inputs-grid">
+            <div class="field-group">
+              <label for="session-tier-select">所选场次时长档</label>
+              <select id="session-tier-select">
+                <option value="compact">精简场</option>
+                <option value="full">完整场</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label id="session-stage-label" for="session-stage-input">当前轮/期</label>
+              <input type="number" id="session-stage-input" min="1" max="4" step="1" value="1" inputmode="numeric">
+            </div>
+            <div class="field-group">
+              <label for="session-status-select">场次状态</label>
+              <select id="session-status-select">
+                <option value="in_progress">进行中（下回接着玩）</option>
+                <option value="completed">已完成通关</option>
+                <option value="ended_early">提前收场（保留记录）</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="session-custom-fields" class="core-inputs-grid"></div>
+
+          <div class="field-group">
+            <label for="session-next-step">下次任务 / 下一步安排</label>
+            <input type="text" id="session-next-step" maxlength="240" placeholder="如：打第三场预言场，落后队构思新球场">
+          </div>
+
+          <div class="field-group">
+            <label for="session-private-note">私人备注（仅自己可见，复制公开邀请时自动隐藏）</label>
+            <textarea id="session-private-note" rows="2" maxlength="400" placeholder="可记下同伴喜好或下次改进小贴士（勿填敏感隐私）"></textarea>
+          </div>
+
+          <div class="form-actions-wrap">
+            <button type="submit" class="btn btn-primary">保存本场进度</button>
+            <button type="button" id="btn-session-mark-done" class="btn btn-secondary">标记已完成</button>
+            <button type="button" id="btn-session-end-early" class="btn btn-ghost">提前收场</button>
+            <button type="button" id="btn-session-view-snapshot" class="btn btn-ghost">查看本场规则快照</button>
+            <button type="button" id="btn-session-copy-invite" class="btn btn-ghost">复制公开邀请（不含分数备注）</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-head">
+          <h3>已保存的场次档案</h3>
+          <span id="sessions-count-label" class="section-sub"></span>
+        </div>
+        <div id="sessions-history-list" class="sessions-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分区 4：我的玩法（灵感、改编、收藏、记录与备份） ==================== -->
+    <section id="panel-mine" role="tabpanel" aria-labelledby="tab-btn-mine" class="tab-panel" hidden>
+      <div class="mine-two-col">
+        <div class="panel-card">
+          <h2>一句话记灵感（先存草稿）</h2>
+          <p class="section-sub">灵光一闪先记下来；草稿需补全人数、年龄、场地、时长和费用限制后才会参与推荐。</p>
+          <form id="draft-form" class="stack-form" novalidate>
+            <div class="field-group">
+              <label for="draft-title">灵感标题</label>
+              <input type="text" id="draft-title" maxlength="80" placeholder="如：阳台听风猜树叶">
+            </div>
+            <div class="field-group">
+              <label for="draft-scene">预想场景</label>
+              <select id="draft-scene">
+                <option value="friends">朋友</option>
+                <option value="family">亲子</option>
+                <option value="solo">独处</option>
+                <option value="business">商务</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="draft-idea">一句话怎么玩</label>
+              <textarea id="draft-idea" rows="2" maxlength="300" placeholder="如：闭眼听风吹过三种植物，猜哪盆是竹子"></textarea>
+            </div>
+            <div id="draft-form-error" class="alert-box alert-error" role="alert" hidden></div>
+            <button type="submit" class="btn btn-primary">存入草稿箱</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h2>手动 JSON 备份与恢复</h2>
+          <p class="section-sub">不同浏览器或访问地址的本地存储彼此隔离。换设备或清缓存前请导出备份；导入会先校验字段并自动去重。</p>
+          <div class="backup-actions">
+            <button type="button" id="btn-export-backup" class="btn btn-primary">导出 JSON 备份文件</button>
+            <label class="btn btn-secondary file-btn-label" tabindex="0" id="label-import-file">
+              <span>从 JSON 文件恢复</span>
+              <input type="file" id="input-import-file" accept=".json,application/json" hidden>
+            </label>
+          </div>
+          <div class="field-group backup-textarea-group">
+            <label for="backup-json-textarea">备份 JSON 文本（可直接复制保存，或粘贴备份后点击下方校验导入）</label>
+            <textarea id="backup-json-textarea" rows="4" placeholder='{"app":"youxi-renjian","schemaVersion":1,...}'></textarea>
+          </div>
+          <div class="backup-paste-actions">
+            <button type="button" id="btn-fill-export-text" class="btn btn-ghost btn-sm">生成最新备份文本到框内</button>
+            <button type="button" id="btn-import-from-text" class="btn btn-secondary btn-sm">校验并导入框内 JSON</button>
+          </div>
+          <div id="backup-feedback" class="alert-box" role="alert" hidden></div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-head">
+          <h3>我的自创与改编玩法</h3>
+          <span class="section-sub">改编保留原版亲缘关系，原卡永不被覆盖</span>
+        </div>
+        <div id="my-custom-list" class="cards-grid"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-head">
+          <h3>我的收藏夹</h3>
+        </div>
+        <div id="my-favorites-list" class="cards-grid"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-head">
+          <h3>玩过记录与私人反馈</h3>
+          <span class="section-sub">记录“下次怎么改”，私人备注不会进入公开邀请分享</span>
+        </div>
+        <div id="my-logs-list" class="logs-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分区 5：全部 48 项玩法库 ==================== -->
+    <section id="panel-all" role="tabpanel" aria-labelledby="tab-btn-all" class="tab-panel" hidden>
+      <div class="panel-card">
+        <div class="section-head">
+          <h2>全部玩法总览</h2>
+          <span id="library-summary-badge" class="section-sub">内置 48 项（32 项日常 + 16 项长局）</span>
+        </div>
+
+        <div class="library-search-bar">
+          <div class="field-group">
+            <label for="library-keyword">关键词搜索</label>
+            <input type="search" id="library-keyword" placeholder="搜标题、开场白、道具（如：扑克、散步、明信片）">
+          </div>
+          <div class="field-group">
+            <label for="library-kind-filter">篇幅类型</label>
+            <select id="library-kind-filter">
+              <option value="all">全部（日常 + 长局）</option>
+              <option value="daily">日常短局（32 项）</option>
+              <option value="long">玩一下午长局（16 项）</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="library-scene-filter">适用场景</label>
+            <select id="library-scene-filter">
+              <option value="all">全部场景</option>
+              <option value="solo">独处</option>
+              <option value="family">亲子</option>
+              <option value="friends">朋友</option>
+              <option value="business">商务</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="library-all-grid" class="cards-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>游戏人间 · 本地静态运行，无账号、不联网采集姓名位置或照片。费用为整组设计粗估，场馆实时报价与安全规定请以现场为准。</p>
+    </div>
+  </footer>
+
+  <!-- ==================== 模态框 1：带着玩详情大字卡 ==================== -->
+  <div id="detail-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="detail-modal" class="modal-dialog detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" tabindex="-1">
+      <div class="modal-topbar">
+        <div id="detail-badges" class="card-badges"></div>
+        <div class="modal-top-actions">
+          <button type="button" id="btn-detail-paper-mode" class="btn btn-ghost btn-sm" hidden>纸卡全展开模式</button>
+          <button type="button" id="btn-close-detail" class="btn btn-ghost btn-sm" aria-label="关闭详情">关闭 Esc</button>
+        </div>
+      </div>
+
+      <div id="detail-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 模态框 2：改编 / 补全草稿 / 编辑个人玩法 ==================== -->
+  <div id="editor-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="editor-modal" class="modal-dialog editor-dialog" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title" tabindex="-1">
+      <div class="modal-topbar">
+        <h2 id="editor-modal-title" class="modal-title-sm">编辑玩法</h2>
+        <button type="button" id="btn-close-editor" class="btn btn-ghost btn-sm" aria-label="关闭编辑窗口">关闭 Esc</button>
+      </div>
+
+      <form id="activity-editor-form" class="modal-body stack-form" novalidate>
+        <input type="hidden" id="edit-mode-field">
+        <input type="hidden" id="edit-target-id-field">
+        <p id="editor-lineage-hint" class="section-sub"></p>
+        <div id="editor-error-box" class="alert-box alert-error" role="alert" hidden></div>
+
+        <div class="core-inputs-grid">
+          <div class="field-group">
+            <label for="edit-title">玩法名称 *</label>
+            <input type="text" id="edit-title" maxlength="80" required>
+          </div>
+          <div class="field-group">
+            <label for="edit-subtitle">一句话副标题</label>
+            <input type="text" id="edit-subtitle" maxlength="100">
+          </div>
+          <div class="field-group">
+            <label for="edit-primary-scene">主场景 *</label>
+            <select id="edit-primary-scene">
+              <option value="solo">独处</option>
+              <option value="family">亲子</option>
+              <option value="friends">朋友</option>
+              <option value="business">商务</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">兼容场景（可多选）*</span>
+          <div id="edit-compatible-scenes" class="checkbox-pills"></div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">适用场地（至少勾选一项）*</span>
+          <div id="edit-venues-checkboxes" class="checkbox-pills"></div>
+        </div>
+
+        <div class="core-inputs-grid">
+          <div class="field-group">
+            <label for="edit-min-players">最少人数 *</label>
+            <input type="number" id="edit-min-players" min="1" max="30" step="1" value="2">
+          </div>
+          <div class="field-group">
+            <label for="edit-max-players">最多人数 *</label>
+            <input type="number" id="edit-max-players" min="1" max="30" step="1" value="6">
+          </div>
+          <div class="field-group">
+            <label for="edit-min-age">建议最小年龄（岁）*</label>
+            <input type="number" id="edit-min-age" min="1" max="99" step="1" value="6">
+          </div>
+        </div>
+
+        <div class="core-inputs-grid">
+          <div class="field-group">
+            <label for="edit-prep-min">准备分钟 *</label>
+            <input type="number" id="edit-prep-min" min="0" max="120" step="1" value="0">
+          </div>
+          <div class="field-group">
+            <label for="edit-min-play">最短游玩分钟 *</label>
+            <input type="number" id="edit-min-play" min="1" max="240" step="1" value="10">
+          </div>
+          <div class="field-group">
+            <label for="edit-reg-play">常规游玩分钟 *</label>
+            <input type="number" id="edit-reg-play" min="1" max="240" step="1" value="15">
+          </div>
+        </div>
+
+        <div class="core-inputs-grid">
+          <div class="field-group">
+            <label for="edit-cost-min">整组费用下界（元）*</label>
+            <input type="number" id="edit-cost-min" min="0" max="5000" step="1" value="0">
+          </div>
+          <div class="field-group">
+            <label for="edit-cost-max">整组费用上界（元）*</label>
+            <input type="number" id="edit-cost-max" min="0" max="5000" step="1" value="0">
+          </div>
+          <div class="field-group">
+            <label for="edit-noise">音量等级 *</label>
+            <select id="edit-noise">
+              <option value="silent">静音</option>
+              <option value="quiet">轻声</option>
+              <option value="normal">常规交谈</option>
+              <option value="lively">热闹欢呼</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="check-inline">
+          <input type="checkbox" id="edit-cost-unknown">
+          <span>费用暂未知（未知费用将单列待核，绝不标为免费）</span>
+        </label>
+
+        <div class="field-group">
+          <span class="field-label">必需器材（无道具可不勾选）</span>
+          <div id="edit-items-checkboxes" class="checkbox-pills"></div>
+        </div>
+
+        <div class="field-group">
+          <label for="edit-opening">一句可照读的开场白 *</label>
+          <input type="text" id="edit-opening" maxlength="240" required>
+        </div>
+
+        <div class="field-group">
+          <label for="edit-steps">操作步骤（每行一步，至少 3 步）*</label>
+          <textarea id="edit-steps" rows="4" placeholder="第一步……&#10;第二步……&#10;第三步……"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="edit-ending">结束条件 *</label>
+          <input type="text" id="edit-ending" maxlength="200">
+        </div>
+
+        <div class="core-inputs-grid">
+          <div class="field-group">
+            <label for="edit-benefits">好处 / 收益 *</label>
+            <input type="text" id="edit-benefits" maxlength="200">
+          </div>
+          <div class="field-group">
+            <label for="edit-drawbacks">缺点 / 短板 *</label>
+            <input type="text" id="edit-drawbacks" maxlength="200">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="edit-risks">风险与随时退出条件 *</label>
+          <input type="text" id="edit-risks" maxlength="260">
+        </div>
+
+        <div class="field-group">
+          <label for="edit-fallback">没道具或遇雨备用方案 *</label>
+          <input type="text" id="edit-fallback" maxlength="240">
+        </div>
+
+        <div class="form-actions-wrap">
+          <button type="submit" class="btn btn-primary" id="btn-save-editor">保存并参与推荐</button>
+          <button type="button" class="btn btn-ghost" id="btn-cancel-editor">取消</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 普通脚本顺序加载：双击 file:// 即可直接运行，无需 fetch 或构建 -->
+  <script src="data/activities.js"></script>
+  <script src="data/tutorials.js"></script>
+  <script src="src/cost.js"></script>
+  <script src="src/validate.js"></script>
+  <script src="src/recommend.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="src/tutorials.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

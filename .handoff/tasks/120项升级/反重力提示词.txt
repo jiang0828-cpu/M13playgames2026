@@ -1,0 +1,9 @@
+你是反重力执行者。请在已连接的 Ubuntu SSH 工作区接手《游戏人间》。先确认当前项目目录和分支。如果尚未克隆，运行：
+git clone https://github.com/jiang0828-cpu/M13playgames2026.git
+cd M13playgames2026
+git switch -c feat/t-017
+如果开发分支已经存在，先检查归属和现状，再继续使用已有分支。
+
+按仓库内 .collab/tickets/T-017.md 和 .handoff/tasks/120项升级/服务器接手.md 推进。先运行 node --test 和 node --check app.js，再从实施总方案 A 到 D 完成 120 项升级、原生 JavaScript 分模块、电脑大字主持和手机打开同一张公开规则卡。以 E01 到 E06 和原有回归用例验收。
+
+服务器预览用 python3 -m http.server 8080 --bind 127.0.0.1 并转发该端口。完成后交付 feat/t-017 分支、提交哈希、脱敏验证证据和 v0.12 说明书。独立验收后再合并主分支，公网试玩站按新版本发布授权处理。
